@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Micha’s Strat – Lore</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="frame">
+
+    <!-- Kopfbereich -->
+    <header class="header">
+        <h1 class="header__title">MICHA’S STRAT</h1>
+        <button class="btn-theme" id="theme-toggle" type="button">
+            Less Edge
+        </button>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav" aria-label="Hauptnavigation">
+        <a class="nav__tab nav__tab--active" href="index.html" aria-current="page">Lore</a>
+        <a class="nav__tab" href="übermich.html">Über mich</a>
+        <a class="nav__tab" href="kontakt.html">Kontakt</a>
+    </nav>
+
+    <!-- Hauptinhalt -->
+    <main class="content">
+
+        <div class="layout">
+
+            <!-- Gitarre und technische Daten -->
+            <section class="panel object-box">
+
+                <h2 class="panel__head">SQUIER STRATOCASTER SILVER SERIES JAPAN</h2>
+
+                <figure class="stage" id="stage">
+
+                    <img class="stage__guitar"
+                         src="assets/guitar.svg"
+                         alt="Squier Stratocaster Silver Series Japan mit Stickern">
+
+                    <!-- Klickbare Sticker auf der Gitarre -->
+                    <a class="hotspot is-active" href="#sticker-01" data-sticker="1"
+                       style="left:37.04%; top:42.20%" aria-label="Sticker 01 Mecha">1</a>
+
+                    <a class="hotspot" href="#sticker-02" data-sticker="2"
+                       style="left:27.24%; top:52.13%" aria-label="Sticker 02 Koi-Fahne">2</a>
+
+                    <a class="hotspot" href="#sticker-03" data-sticker="3"
+                       style="left:12.76%; top:52.57%" aria-label="Sticker 03 Samurai Band Logo">3</a>
+
+                    <a class="hotspot" href="#sticker-04" data-sticker="4"
+                       style="left:17.63%; top:77.76%" aria-label="Sticker 04 RaBe Umzug">4</a>
+
+                    <a class="hotspot" href="#sticker-05" data-sticker="5"
+                       style="left:41.01%; top:67.84%" aria-label="Sticker 05 Graffitti Cat">5</a>
+
+                    <a class="hotspot" href="#sticker-06" data-sticker="6"
+                       style="left:22.90%; top:72.67%" aria-label="Sticker 06 Minesweeper Mine">6</a>
+
+                </figure>
+
+                <!-- Technische Daten -->
+                <dl class="specs">
+
+                    <div class="specs__item">
+                        <dt>BAUJAHR</dt>
+                        <dd>1993</dd>
+                    </div>
+
+                    <div class="specs__item">
+                        <dt>FINISH</dt>
+                        <dd>Black, Black</dd>
+                    </div>
+
+                    <div class="specs__item">
+                        <dt>PICKUPS</dt>
+                        <dd>Japanese ST-Single</dd>
+                    </div>
+
+                    <div class="specs__item">
+                        <dt>HALS</dt>
+                        <dd>Ahorn</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- Seitenleiste -->
+            <aside class="sidebar">
+
+                <!-- Sticker-Liste -->
+                <section class="panel">
+
+                    <h2 class="panel__head">STICKER-LISTE</h2>
+
+                    <ul class="sticker-list" id="sticker-list">
+
+                        <li><a class="sticker-btn is-active" href="#sticker-01" data-sticker="1">
+                            <span class="sticker-btn__nr">01</span>
+                            <span class="sticker-btn__name">Mecha</span>
+                        </a></li>
+
+                        <li><a class="sticker-btn" href="#sticker-02" data-sticker="2">
+                            <span class="sticker-btn__nr">02</span>
+                            <span class="sticker-btn__name">Koi-Fahne</span>
+                        </a></li>
+
+                        <li><a class="sticker-btn" href="#sticker-03" data-sticker="3">
+                            <span class="sticker-btn__nr">03</span>
+                            <span class="sticker-btn__name">Samurai Band Logo</span>
+                        </a></li>
+
+                        <li><a class="sticker-btn" href="#sticker-04" data-sticker="4">
+                            <span class="sticker-btn__nr">04</span>
+                            <span class="sticker-btn__name">RaBe Umzug</span>
+                        </a></li>
+
+                        <li><a class="sticker-btn" href="#sticker-05" data-sticker="5">
+                            <span class="sticker-btn__nr">05</span>
+                            <span class="sticker-btn__name">Graffitti Cat</span>
+                        </a></li>
+
+                        <li><a class="sticker-btn" href="#sticker-06" data-sticker="6">
+                            <span class="sticker-btn__nr">06</span>
+                            <span class="sticker-btn__name">Minesweeper Mine</span>
+                        </a></li>
+
+                    </ul>
+
+                </section>
+
+                <!-- Informationen zum ausgewählten Sticker -->
+                <article class="panel info" aria-live="polite">
+
+                    <h2 class="panel__head" id="info-title">INFO: STICKER 01</h2>
+
+                    <div class="info__body">
+
+                        <div class="info__top">
+
+                            <div class="info__thumb">
+                                <img id="info-img"
+                                     src="assets/sticker-01.png"
+                                     alt="Sticker Mecha">
+                            </div>
+
+                            <div class="info__meta">
+
+                                <h3 class="info__name" id="info-name">Mecha</h3>
+
+                                <p id="info-year">Jahr: 2020</p>
+                                <p id="info-place">Ort: Basel</p>
+                                <p id="info-size">Grösse: ca. 3 x 5 cm</p>
+                                <p class="info__cool" id="info-cool">Coolness: 4/5</p>
+
+                            </div>
+
+                        </div>
+
+                        <p class="info__text" id="info-text">
+                            Der Sticker stammt von einem unbekannten Künstler.
+                            Er stellt den Mech “EVA UNIT 02” aus dem Anime
+                            Neon Genesis Evangelion in einer Samurairüstung dar.
+                            Auf der Gitarre ist er vor allem wegen seines
+                            Farbschemas gelandet. Ergattert wurde er aus einer
+                            Gratissticker-Schale in einem Nerd Shop in Basel.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Fussbereich -->
+    <footer class="footer">
+
+        <p>© 2026 Micha’s Strat · Alle Rechte vorbehalten · Micha Messerli</p>
+
+        <p>
+            +41 79 818 98 73 ·
+            <a href="mailto:micha@datajam.ch">micha@datajam.ch</a>
+        </p>
+
+        <p>Biel/Bienne Schweiz</p>
+
+        <p class="footer__legal">
+            This website is a personal project and is not affiliated with Fender,
+            Squier or any other brands. All content, text and images featured on
+            this website were created by Micha Messerli, unless otherwise stated.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- Sticker-Daten und Funktionen -->
+<script>
+
+    // Infos zu den Stickern
+    const stickers = {
+
+        "1": {
+            name: "Mecha",
+            year: "2020",
+            place: "Basel",
+            size: "ca. 3 x 5 cm",
+            cool: "4/5",
+            text: "Der Sticker stammt von einem unbekannten Künstler, er stellt den Mech “EVA UNIT 02” aus dem Anime Neon Genesis Evangelion, in einer Samurairüstung dar. Auf der Gitarre ist er vorallem wegen seines Farbschemas gelandet. Ergattert wurde er aus einer Gratissticker-Schale in einem Nerd Shop in Basel.",
+            image: "assets/sticker-01.png"
+        },
+
+        "2": {
+            name: "Koi Fahne",
+            year: "2021",
+            place: "Biel",
+            size: "ca. 2 x 8 cm",
+            cool: "3/5",
+            text: "Auch dieser Sticker wurde wegen seines Farbschemas gewählt. Er war teil eines Sticker-Bogens mit diversen ähnlichen Motiven den mir eine gute Freundin geschenkt hat.",
+            image: "assets/sticker-02.png"
+        },
+
+        "3": {
+            name: "Samurai Band Logo",
+            year: "2020",
+            place: "Biel",
+            size: "ca. 5 x 5 cm",
+            cool: "4/5",
+            text: "Ein Sticker des Bandlogos der Fiktiven Rock Gruppe “Samurai”, aus dem 2020 erschienenen Videogames “Cyberpunk 2077”. Der Leadsänger, setzt sich in der Handlung gegen grosse Konzerne ein, was ich noch sympathisch finde.",
+            image: "assets/sticker-03.png"
+        },
+
+        "4": {
+            name: "RaBe Umzug",
+            year: "2024",
+            place: "Bern",
+            size: "ca. 3 x 5 cm",
+            cool: "4/5",
+            text: "Ein Sticker, den es limitiert zur Zeit des Radio RaBe Studioumzugs, als teil eines Fundraiser Support Pakets gab. Eine kleine tolle Erinnerung an meine Zeit bei dem Radiosender, wo ich meinen Musikgeschmack sehr stark in unser Programm miteinfliessen lassen durfte. Das Chrom Foil ist ein cooler Touch.",
+            image: "assets/sticker-04.png"
+        },
+
+        "5": {
+            name: "Graffitti Cat",
+            year: "2024",
+            place: "Biel",
+            size: "ca. 5 x 8 cm",
+            cool: "5/5",
+            text: "Ein Tagger-Sticker mit einem gekritzelten Katzen-Maskottchen, dass ich über die Jahre auf etliche Notizbücher und Strassenschilder geklebt habe. Einfach ein silly little Guy.",
+            image: "assets/sticker-05.png"
+        },
+
+        "6": {
+            name: "Minesweeper Mine",
+            year: "2023",
+            place: "Basel",
+            size: "ca. 1.5 x 1.5 cm",
+            cool: "3/5",
+            text: "Ein Sticker mit dem Motiv einer Mine, aus dem Spiel “Minesweeper”. Er stammt aus einem Sticker Pack einer Künstlerin, die ich an der Fantasybasel kennengelernt habe. Explosiv und irgendwie süss. Ähnlich wie mein Mini-Amp.",
+            image: "assets/sticker-06.png"
+        }
+
+    };
+
+
+    // HTML-Elemente, die mit den Sticker-Daten verändert werden
+    const el = {
+
+        title: document.getElementById("info-title"),
+        name: document.getElementById("info-name"),
+        year: document.getElementById("info-year"),
+        place: document.getElementById("info-place"),
+        size: document.getElementById("info-size"),
+        cool: document.getElementById("info-cool"),
+        text: document.getElementById("info-text"),
+        img: document.getElementById("info-img")
+
+    };
+
+
+    // Zeigt die Informationen zum ausgewählten Sticker
+    function showSticker(id) {
+
+        const s = stickers[id];
+
+        el.title.textContent = "INFO: STICKER 0" + id;
+        el.name.textContent = s.name;
+        el.year.textContent = "Jahr: " + s.year;
+        el.place.textContent = "Ort: " + s.place;
+        el.size.textContent = "Grösse: " + s.size;
+        el.cool.textContent = "Coolness: " + s.cool;
+        el.text.textContent = s.text;
+
+        el.img.src = s.image;
+        el.img.alt = "Sticker " + s.name;
+
+        document.title = "Micha’s Strat – Lore: " + s.name;
+
+
+        // Markiert den ausgewählten Sticker
+        document.querySelectorAll("[data-sticker]").forEach((node) => {
+
+            const active = node.dataset.sticker === String(id);
+
+            node.classList.toggle("is-active", active);
+
+            if (active) {
+                node.setAttribute("aria-current", "true");
+            } else {
+                node.removeAttribute("aria-current");
+            }
+
+        });
+
+    }
+
+
+    // Liest die Sticker-Nummer aus der URL
+    function idFromHash() {
+
+        const match = location.hash.match(/^#sticker-0([1-6])$/);
+
+        return match ? Number(match[1]) : 1;
+
+    }
+
+
+    // Aktualisiert die Sticker-Informationen beim Wechsel
+    window.addEventListener("hashchange", () => {
+        showSticker(idFromHash());
+    });
+
+
+    // Zeigt beim Laden der Seite den richtigen Sticker
+    showSticker(idFromHash());
+
+</script>
+
+<!-- Theme-Wechsel -->
+<script src="js/js.js"></script>
+
+</body>
+</html>
