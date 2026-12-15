@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 
@@ -19,7 +18,7 @@
     <header class="header">
         <h1 class="header__title">MICHA’S STRAT</h1>
         <button class="btn-theme" id="theme-toggle" type="button">
-            Less Edge
+            Less Edgy
         </button>
     </header>
 
@@ -98,7 +97,7 @@
             <aside class="sidebar">
 
                 <!-- Sticker-Liste -->
-                <section class="panel">
+                <section class="panel sticker-panel">
 
                     <h2 class="panel__head">STICKER-LISTE</h2>
 
@@ -221,7 +220,8 @@
             size: "ca. 3 x 5 cm",
             cool: "4/5",
             text: "Der Sticker stammt von einem unbekannten Künstler, er stellt den Mech “EVA UNIT 02” aus dem Anime Neon Genesis Evangelion, in einer Samurairüstung dar. Auf der Gitarre ist er vorallem wegen seines Farbschemas gelandet. Ergattert wurde er aus einer Gratissticker-Schale in einem Nerd Shop in Basel.",
-            image: "assets/sticker-01.png"
+            image: "assets/sticker-01.png",
+            zoom: 1.25
         },
 
         "2": {
@@ -231,7 +231,8 @@
             size: "ca. 2 x 8 cm",
             cool: "3/5",
             text: "Auch dieser Sticker wurde wegen seines Farbschemas gewählt. Er war teil eines Sticker-Bogens mit diversen ähnlichen Motiven den mir eine gute Freundin geschenkt hat.",
-            image: "assets/sticker-02.png"
+            image: "assets/sticker-02.png",
+            zoom: 1.25
         },
 
         "3": {
@@ -251,7 +252,8 @@
             size: "ca. 3 x 5 cm",
             cool: "4/5",
             text: "Ein Sticker, den es limitiert zur Zeit des Radio RaBe Studioumzugs, als teil eines Fundraiser Support Pakets gab. Eine kleine tolle Erinnerung an meine Zeit bei dem Radiosender, wo ich meinen Musikgeschmack sehr stark in unser Programm miteinfliessen lassen durfte. Das Chrom Foil ist ein cooler Touch.",
-            image: "assets/sticker-04.png"
+            image: "assets/sticker-04.png",
+            zoom: 3
         },
 
         "5": {
@@ -261,7 +263,8 @@
             size: "ca. 5 x 8 cm",
             cool: "5/5",
             text: "Ein Tagger-Sticker mit einem gekritzelten Katzen-Maskottchen, dass ich über die Jahre auf etliche Notizbücher und Strassenschilder geklebt habe. Einfach ein silly little Guy.",
-            image: "assets/sticker-05.png"
+            image: "assets/sticker-05.png",
+            zoom: 1.25
         },
 
         "6": {
@@ -271,7 +274,8 @@
             size: "ca. 1.5 x 1.5 cm",
             cool: "3/5",
             text: "Ein Sticker mit dem Motiv einer Mine, aus dem Spiel “Minesweeper”. Er stammt aus einem Sticker Pack einer Künstlerin, die ich an der Fantasybasel kennengelernt habe. Explosiv und irgendwie süss. Ähnlich wie mein Mini-Amp.",
-            image: "assets/sticker-06.png"
+            image: "assets/sticker-06.png",
+            zoom: 2.25
         }
 
     };
@@ -307,6 +311,7 @@
 
         el.img.src = s.image;
         el.img.alt = "Sticker " + s.name;
+        el.img.style.setProperty("--zoom", s.zoom || 1);
 
         document.title = "Micha’s Strat – Lore: " + s.name;
 

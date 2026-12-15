@@ -23,6 +23,26 @@
     --stage-edge: #0b0b0b;
     --font: Arial, Helvetica, sans-serif;
 }
+
+/* „Less Edgy“-Modus */
+:root[data-theme="light"] {
+    --page-bg: #e9e4de;
+    --frame-bg: #f6f2ed;
+    --frame-border: #c9c0b6;
+    --panel-bg: #fffdfa;
+    --panel-border: #c9c0b6;
+    --header-from: #fffdfa;
+    --header-to: #e6ddd3;
+    --text-body: #2b2b2b;
+    --text-soft: #6b645d;
+    --btn-from: #f1ebe4;
+    --btn-to: #d9d0c6;
+    --btn-border: #bdb3a8;
+    --stage-center: #ece8de;
+    --stage-mid: #d9d4ca;
+    --stage-edge: #bfb8a9;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { margin: 0; padding: 0; }
@@ -65,6 +85,9 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     color: var(--accent);
     text-shadow: 2px 3px 2px #050505;
 }
+
+:root[data-theme="light"] .header__title { text-shadow: 2px 3px 0 rgba(0, 0, 0, .15); }
+
 .btn-theme {
     position: absolute;
     top: 34px;
@@ -94,7 +117,7 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     align-items: center;
     justify-content: center;
     height: 31px;
-    min-width: 116px;
+    min-width: 0;
     padding: 0 20px;
     font-size: 13px;
     font-weight: 700;
@@ -115,16 +138,6 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
 
 /* ---------- Inhalt ---------- */
 .content { padding: 12px 25px 14px; }
-
-.ticker {
-    display: flex;
-    align-items: stretch;
-    height: 25px;
-    margin: 0 0 12px;
-    font-size: 11px;
-    background: var(--panel-bg);
-    border: 1px dashed #777;
-}
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 395px;
@@ -152,14 +165,10 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
 
 /* ---------- Bühne mit Gitarre ---------- */
 .stage {
-    margin: 0;
     position: relative;
     container-type: inline-size;
     aspect-ratio: 795.6 / 595.4;
-    background: radial-gradient(ellipse at 50% 38%, var(--stage-center) 0%, #161616 55%, var(--stage-edge) 100%);
-}
-:root[data-theme="light"] .stage {
-    background: radial-gradient(ellipse at 50% 38%, var(--stage-center) 0%, #efe8e0 55%, var(--stage-edge) 100%);
+    background: radial-gradient(ellipse at 50% 38%, var(--stage-center) 0%, var(--stage-mid) 55%, var(--stage-edge) 100%);
 }
 
 .stage__guitar {
@@ -174,6 +183,8 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
 
 .hotspot {
     position: absolute;
+    left: var(--x);
+    top: var(--y);
     width: 3.7%;
     aspect-ratio: 1;
     padding: 0;
@@ -202,8 +213,8 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     border-top: 1px solid var(--panel-border);
 }
 .specs__item {
-    padding: 8px 12px 0;
-    height: 52px;
+    padding: 8px 12px 10px;
+    min-height: 52px;
     border-left: 1px solid var(--panel-border);
 }
 .specs__item:first-child { border-left: 0; }
@@ -265,15 +276,23 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
 .info__top { display: flex; gap: 16px; }
 
 .info__thumb {
+    position: relative;
     flex: none;
     width: 102px;
     height: 99px;
-    background: #000;
-    border: 1px solid #555;
-    display: grid;
-    place-items: center;
+    border: 1px solid var(--accent);
+    overflow: hidden;
 }
-.info__thumb img { max-width: 100%; max-height: 100%; display: block; }
+.info__thumb img {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    object-fit: contain;
+    transform: scale(var(--zoom, 1));
+    transform-origin: 50%
+}
 .info__thumb img[hidden] { display: none; }
 .info__thumb--empty::after {
     content: "Bild folgt";
@@ -328,11 +347,8 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     .layout { grid-template-columns: 1fr; }
     .header__title { font-size: 28px; }
     .btn-theme { top: 28px; }
-    .nav { overflow-x: auto; }
     .info__text { max-width: none; }
 }
-
-
 
 
 /* ==========================================================
@@ -405,7 +421,7 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     height: calc(100% - 24px);
     object-fit: cover;
     border: 1px solid var(--accent);
-    background: #000;
+    background: var(--panel-bg);
 }
 
 /* Text */
@@ -466,232 +482,124 @@ a.contact__value:hover { color: var(--accent); }
     .contact__icon { width: 72px; }
 }
 
-
-
+@media (min-width: 701px) {
+    .nav__tab { min-width: 116px; }
+}
 
 /* ==========================================================
-   LIGHTMODE
+   MOBILE (Handy) – gilt nur, wenn der Bildschirm höchstens
+   700 Pixel breit ist. Diese Regeln überschreiben die
+   Desktop-Regeln weiter oben.
    ========================================================== */
 
-:root[data-theme="light"] {
-    --page-bg: #d8d4cb;
-    --frame-bg: #9b9487;
-    --frame-border: #b8b2a4;
-
-    --panel-bg: #d8d4cb;
-    --panel-border: #b8b2a4;
-
-    --header-from: #c5beb1;
-    --header-to: #d8d4cb;
-
-    --accent: #b8683f;
-    --accent-light: #c9855b;
-    --accent-dark: #9f542f;
-
-    --text-body: #1d1b18;
-    --text-soft: #777168;
-    --button-text: #171411;
-
-    --btn-from: #c8c2b7;
-    --btn-to: #aaa397;
-    --btn-border: #a49c8f;
-
-    --stage-center: #d8d4cb;
-    --stage-edge: #c2bbae;
-}
-
-/* Spezielle Anpassungen im Lightmode */
-
-:root[data-theme="light"] .header__title {
-    text-shadow: 2px 3px 0 rgba(0, 0, 0, .85);
-}
-
-:root[data-theme="light"] .nav__tab--active,
-:root[data-theme="light"] .sticker-btn.is-active {
-    border-color: #874523;
-}
-
-:root[data-theme="light"] .ticker {
-    background: #e0dbd1;
-}
-
-:root[data-theme="light"] .hotspot {
-    color: #b8683f;
-    background: #e0d9ce;
-    border-color: #b8683f;
-}
-
-:root[data-theme="light"] .hotspot.is-active {
-    color: #171411;
-    background: #b8683f;
-}
-
-:root[data-theme="light"] .info__thumb {
-    background: #c8c2b7;
-    border-color: #b8b2a4;
-}
-
-:root[data-theme="light"] .skill__bar {
-    background: #d0cabf;
-    border-color: #b8b2a4;
-}
-
-:root[data-theme="light"] .profile__photo,
-:root[data-theme="light"] .original__photo {
-    background: #d8d4cb;
-}
-
-:root[data-theme="light"] .faq__item {
-    border-bottom-color: #bdb6a9;
-}
-
-/* Gitarren-Bühne im Lightmode */
-
-:root[data-theme="light"] .stage {
-    background-image: radial-gradient(
-            ellipse at 50% 38%,
-            #e3ded4 0%,
-            #d0cabe 45%,
-            #b8b0a2 75%,
-            #a49c8e 100%
-    );
-    background-color: #b8b0a2;
-}
-
-
-
-
-
-
-
-/* ==========================================================
-   MOBILE DESIGN – ÜBER MICH
-   ========================================================== */
+/* Auf dem Desktop nicht sichtbar */
+.only-mobile, .about__specs { display: none; }
 
 @media (max-width: 700px) {
 
-    /* Alle drei Spalten untereinander */
-    .three-col {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        min-height: 0;
-    }
+    /* Texte, die nur auf dem Handy/ nur auf dem Desktop stehen */
+    .only-desktop { display: none; }
+    .only-mobile  { display: inline; }
 
-    .three-col > *,
-    .col-stack,
-    .col-stack > .panel {
-        width: 100%;
-    }
+    /* Seite füllt die ganze Breite */
+    body { padding: 0; }
+    .frame { max-width: none; border: 0; }
+    .content { padding: 8px 6px 20px; }
 
-    .col-stack {
-        display: contents;
-    }
+    /* Kopfzeile: Titel passt sich der Breite an */
+    .header__title { top: 20px; left: 16px; font-size: clamp(22px, 8vw, 32px); }
+    .btn-theme { right: 16px; }
 
-    /* Profil */
-    .profile__body {
-        padding: 18px 10px 16px;
-    }
+    /* Navigation: drei gleich breite Tabs, kein Seitwärts-Scrollen */
+    .nav { gap: 6px; padding: 0 12px; }
+    .nav__tab { flex: 1; min-width: 0; padding: 0 4px; font-size: 13px; }
 
-    .profile__photo {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-    }
+    /* Überschriften der Boxen */
+    .panel__head { font-size: 16px; height: 26px; line-height: 26px; padding: 0 10px; }
+    .object-box .panel__head { font-size: 12px; }
+    .info .panel__head { font-size: 11px; }
 
-    .profile__name {
-        font-size: 23px;
-        margin-top: 16px;
-    }
+    /* ---------- Lore-Seite ---------- */
+    .layout { grid-template-columns: 1fr; gap: 14px; }
+    .sidebar { gap: 14px; }
+    .sticker-panel { display: none; }           /* Sticker-Liste in Mobile weg*/
+    .hotspot { width: 6.5%; font-size: clamp(10px, 3.5cqw, 14px); }
 
-    .profile__role {
-        font-size: 14px;
-    }
+    /* Spec-Leiste unter der Gitarre: 2 x 2 statt 4 Spalten */
+    .specs { grid-template-columns: 1fr 1fr; }
+    .specs__item { min-height: 40px; padding: 7px 12px 8px; border-left: 0; }
+    .specs__item:nth-child(even) { border-left: 1px solid var(--panel-border); }
+    .specs__item:nth-child(n+3)  { border-top: 1px solid var(--panel-border); }
+    .specs dt { margin-bottom: 4px; }
 
-    .profile__status {
-        font-size: 14px;
-        line-height: 20px;
+    .info__body { padding: 12px 12px 20px; }
+    .info__top { gap: 15px; }
+    .info__thumb {
+        flex: none;
+        display: grid;
+        place-items: center;
     }
+    .info__text { max-width: none; margin: 15px 0 0; font-size: 16px; line-height: 1.15; }
+    .info__body::after { display: none; }
 
-    .stats {
-        margin-top: 20px;
-    }
+    /* ---------- Über-mich-Seite ---------- */
+    .three-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .col-stack { display: contents; }      /* Kinder werden direkt Teil der Spalte */
+    .profile { order: 1; }
+    .about   { order: 2; border-bottom: 0; }
+    .original { order: 3; margin-top: -14px; border-top: 0; }   /* wirkt wie eine Box mit "Über mich" */
+    .skills  { order: 4; }
+    .original .panel__head { display: none; }
 
-    .stats__row {
-        height: 46px;
-        gap: 8px;
-    }
+    .profile__body { padding: 14px 12px 10px; }
+    .profile__photo { aspect-ratio: 348 / 293; }
+    .profile__name, .profile__role, .profile__status { display: none; }
+    .stats { margin-top: 28px; }
+    .stats__row { height: 30px; }
+    .stats dt, .stats dd { font-size: 16px; }
 
-    .stats dt {
-        font-size: 14px;
-    }
+    .about__body { padding: 9px 12px 0; }
+    .about__title { font-size: 17px; margin-bottom: 9px; }
+    .about__text { font-size: 12px; line-height: 14px; }
 
-    .stats dd {
-        font-size: 15px;
+    .about__specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 25px 12px 14px;
+        border: 1px solid var(--panel-border);
     }
+    .about__spec { min-height: 44px; padding: 8px 10px; }
+    .about__spec:nth-child(even) { border-left: 1px solid var(--panel-border); }
+    .about__spec:nth-child(n+3)  { border-top: 1px solid var(--panel-border); }
+    .about__spec dt { font-size: 12px; line-height: 14px; color: var(--text-soft); }
+    .about__spec dd { margin: 0; font-size: 12px; line-height: 14px; font-weight: 700; color: var(--text-body); }
 
-    /* Über mich Text */
-    .about__body {
-        padding: 16px 14px 20px;
-    }
+    .original__body { position: static; min-height: 0; padding: 0 12px 13px; }
+    .original__photo { position: static; width: 100%; height: auto; aspect-ratio: 348 / 389; }
 
-    .about__title {
-        font-size: 22px;
-        margin-bottom: 14px;
-    }
+    .skills__body { padding: 10px 12px 25px; }
+    .skill { margin-bottom: 16px; }
+    .skill__bar { margin-top: 3px; height: 10px; }
+    .skills__sounds { display: flex; align-items: flex-start; gap: 7px; }
+    .skills__label { flex: none; width: 80px; margin: 0; font-size: 12px; line-height: 14px; }
+    .tags { flex-wrap: nowrap; gap: 7px; }
+    .tags li { padding: 7px 6px; font-size: 12px; text-align: center; }
 
-    .about__text {
-        font-size: 16px;
-        line-height: 1.35;
-    }
+    /* ---------- Kontakt-Seite ---------- */
+    .page-stack { gap: 19px; min-height: 0; }
+    .contact__body { padding: 12px; }
+    .contact__row { gap: 12px; margin-bottom: 14px; }
+    .contact__icon { width: 41px; height: 40px; }
+    .contact__note { margin: -4px 0 0; }
 
-    /* Original-Gitarre */
-    .original__body {
-        min-height: 0;
-        height: auto;
-        padding: 12px;
-    }
+    .faq { padding: 0 12px; }
+    .faq__item { padding: 26px 0 16px; }
+    .faq__item:first-child { padding-top: 16px; }
+    .faq__item:last-child { border-bottom: 0; }
+    .faq__q, .faq__a { grid-template-columns: 20px 1fr; line-height: 14px; }
+    .faq__q { margin-bottom: 6px; }
 
-    .original__photo {
-        position: static;
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        object-fit: contain;
-    }
-
-    /* Skills */
-    .skills__body {
-        padding: 20px 14px;
-    }
-
-    .skill {
-        margin-bottom: 22px;
-    }
-
-    .skill__top {
-        font-size: 15px;
-        line-height: 20px;
-    }
-
-    .skill__bar {
-        height: 14px;
-        margin-top: 8px;
-    }
-
-    .skills__label {
-        font-size: 13px;
-        margin-top: 25px;
-    }
-
-    .tags {
-        gap: 8px;
-    }
-
-    .tags li {
-        padding: 8px 12px;
-        font-size: 13px;
-    }
+    /* ---------- Footer ---------- */
+    .footer { padding: 22px 4px 12px; font-size: 11px; }
+    .footer__legal { max-width: none; font-size: 10px; }
 }
-

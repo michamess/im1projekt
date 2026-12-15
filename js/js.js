@@ -1,4 +1,4 @@
-// „Less Edge“ / „More Edge“ – gilt für alle Seiten, die Auswahl wird gespeichert.
+// Hell/Dunkel-Modus ("Less Edgy" / "More Edgy") – gilt für alle Seiten, die Wahl wird gespeichert.
 (function () {
     const root = document.documentElement;
     const btn = document.getElementById("theme-toggle");
@@ -6,7 +6,7 @@
 
     function apply(theme) {
         root.dataset.theme = theme;
-        btn.textContent = theme === "light" ? "More Edge" : "Less Edge";
+        btn.textContent = theme === "light" ? "More Edgy" : "Less Edgy";
     }
 
     let saved = "dark";
