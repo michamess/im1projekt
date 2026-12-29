@@ -25,7 +25,7 @@
     --font: Arial, Helvetica, sans-serif;
 }
 
-/* „Less Edgy“-Modus */
+/* ----------„Less Edgy“ Mode ---------- */
 :root[data-theme="light"] {
     --page-bg: #e9e4de;
     --frame-bg: #f6f2ed;
@@ -113,7 +113,7 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     gap: 8px;
     padding: 0 25px;
     border-bottom: 2px solid var(--accent);
-    background: linear-gradient(to bottom, var(--header-to), var(--header-to));
+    background: var(--header-to);
 }
 
 .nav__tab {
@@ -121,7 +121,7 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     align-items: center;
     justify-content: center;
     height: 31px;
-    min-width: 0;
+    min-width: 116px;
     padding: 0 20px;
     font-size: 13px;
     font-weight: 700;
@@ -188,11 +188,8 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
 
 .hotspot {
     position: absolute;
-    left: var(--x);
-    top: var(--y);
     width: 3.7%;
     aspect-ratio: 1;
-    padding: 0;
     transform: translate(-50%, -50%);
     font-size: clamp(9px, 1.7cqw, 13.6px);
     font-weight: 700;
@@ -296,14 +293,8 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
     height: calc(100% - 8px);
     object-fit: contain;
     transform: scale(var(--zoom, 1));
-    transform-origin: 50%
 }
-.info__thumb img[hidden] { display: none; }
-.info__thumb--empty::after {
-    content: "Bild folgt";
-    font-size: 10px;
-    color: var(--text-soft);
-}
+
 
 .info__meta p {
     margin: 0 0 2px;
@@ -360,8 +351,7 @@ a.sticker-btn:focus-visible, a.hotspot:focus-visible { outline: 2px solid var(--
    Seiten „Über mich“ und „Kontakt“
    ========================================================== */
 
-.page-stack { display: flex; flex-direction: column; gap: 17px; min-height: 674px; }
-.page-stack > .panel--grow { flex: 1; }
+.panel--grow { flex: 1; }
 .panel--fill { display: flex; flex-direction: column; height: 100%; }
 
 /* --- Über mich: 3 Spalten --- */
@@ -487,24 +477,13 @@ a.contact__value:hover { color: var(--accent); }
     .contact__icon { width: 72px; }
 }
 
-@media (min-width: 701px) {
-    .nav__tab { min-width: 116px; }
-}
-
 /* ==========================================================
    MOBILE (Handy) – gilt nur, wenn der Bildschirm höchstens
    700 Pixel breit ist. Diese Regeln überschreiben die
    Desktop-Regeln weiter oben.
    ========================================================== */
 
-/* Auf dem Desktop nicht sichtbar */
-.only-mobile, .about__specs { display: none; }
-
 @media (max-width: 700px) {
-
-    /* Texte, die nur auf dem Handy/ nur auf dem Desktop stehen */
-    .only-desktop { display: none; }
-    .only-mobile  { display: inline; }
 
     /* Seite füllt die ganze Breite */
     body { padding: 0; }
@@ -517,7 +496,7 @@ a.contact__value:hover { color: var(--accent); }
 
     /* Navigation: drei gleich breite Tabs, kein Seitwärts-Scrollen */
     .nav { gap: 6px; padding: 0 12px; }
-    .nav__tab { flex: 1; min-width: 0; padding: 0 4px; font-size: 13px; }
+    .nav__tab { flex: 1; min-width: 0; padding: 0 4px;}
 
     /* Überschriften der Boxen */
     .panel__head { font-size: 16px; height: 26px; line-height: 26px; padding: 0 10px; }
@@ -525,7 +504,7 @@ a.contact__value:hover { color: var(--accent); }
     .info .panel__head { font-size: 11px; }
 
     /* ---------- Lore-Seite ---------- */
-    .layout { grid-template-columns: 1fr; gap: 14px; }
+    .layout {gap: 14px; }
     .sidebar { gap: 14px; }
     .sticker-panel { display: none; }           /* Sticker-Liste in Mobile weg*/
     .hotspot { width: 6.5%; font-size: clamp(10px, 3.5cqw, 14px); }
@@ -539,23 +518,12 @@ a.contact__value:hover { color: var(--accent); }
 
     .info__body { padding: 12px 12px 20px; }
     .info__top { gap: 15px; }
-    .info__thumb {
-        flex: none;
-        display: grid;
-        place-items: center;
-    }
     .info__text { max-width: none; margin: 15px 0 0; font-size: 16px; line-height: 1.15; }
     .info__body::after { display: none; }
 
     /* ---------- Über-mich-Seite ---------- */
     .three-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
     .col-stack { display: contents; }      /* Kinder werden direkt Teil der Spalte */
-    .profile { order: 1; }
-    .about   { order: 2; border-bottom: 0; }
-    .original { order: 3; margin-top: -14px; border-top: 0; }   /* wirkt wie eine Box mit "Über mich" */
-    .skills  { order: 4; }
-    .original .panel__head { display: none; }
-
     .profile__body { padding: 14px 12px 10px; }
     .profile__photo { aspect-ratio: 348 / 293; }
     .profile__name, .profile__role, .profile__status { display: none; }
@@ -567,25 +535,12 @@ a.contact__value:hover { color: var(--accent); }
     .about__title { font-size: 17px; margin-bottom: 9px; }
     .about__text { font-size: 12px; line-height: 14px; }
 
-    .about__specs {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        margin: 25px 12px 14px;
-        border: 1px solid var(--panel-border);
-    }
-    .about__spec { min-height: 44px; padding: 8px 10px; }
-    .about__spec:nth-child(even) { border-left: 1px solid var(--panel-border); }
-    .about__spec:nth-child(n+3)  { border-top: 1px solid var(--panel-border); }
-    .about__spec dt { font-size: 12px; line-height: 14px; color: var(--text-soft); }
-    .about__spec dd { margin: 0; font-size: 12px; line-height: 14px; font-weight: 700; color: var(--text-body); }
-
     .original__body { position: static; min-height: 0; padding: 12px; }
     .original__photo { position: static; width: 100%; height: auto; }
 
     .skills__body { padding: 10px 12px 25px; }
     .skill { margin-bottom: 16px; }
     .skill__bar { margin-top: 3px; height: 10px; }
-    .skills__sounds { display: flex; align-items: flex-start; gap: 7px; }
     .skills__label { flex: none; width: 80px; margin: 0; font-size: 12px; line-height: 14px; }
     .tags { flex-wrap: nowrap; gap: 7px; }
     .tags li { padding: 7px 6px; font-size: 12px; text-align: center; }
