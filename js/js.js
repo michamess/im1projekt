@@ -18,7 +18,7 @@
 })();
 
 
-// Sticker-Auswahl auf der Seite "Lore", Box mit passender Adresse wird angezeigt, Rest bleibt hidden
+// Sticker-Auswahl auf Seite "Lore", Box mit passender Adresse wird angezeigt, Rest bleibt hidden
 function showSticker() {
 
     // Adresse "#sticker-XY" -> Nummer "XY". Ohne Adresse -> Nummer "01".
@@ -29,7 +29,7 @@ function showSticker() {
         box.hidden = box.id !== "info-" + nr;
     });
 
-    // 2. Nummer auf der Gitarre und Listeneintrag: nur der gewählte wird orange
+    // 2. Nummer auf Gitarre und Listeneintrag: nur der gewählte wird orange
     document.querySelectorAll(".hotspot, .sticker-btn").forEach(function (link) {
         link.classList.toggle("is-active", link.getAttribute("href") === "#sticker-" + nr);
     });
@@ -38,5 +38,5 @@ function showSticker() {
 // Bei jedem Klick auf eine Nummer (die Adresse ändert sich)
 window.addEventListener("hashchange", showSticker);
 
-// Beim Laden der Seite einmal
+// Beim Laden der Seite
 showSticker();
