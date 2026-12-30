@@ -232,7 +232,6 @@ button { font-family: inherit; cursor: pointer; }
     background: #4a2c1c;
     border: 2px solid var(--accent);
     border-radius: 50%;
-    transition: scale .12s ease, background .12s ease;
 }
 
 /* Aktiver Sticker (setzt js/sticker.js) */
