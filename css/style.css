@@ -355,7 +355,6 @@ button { font-family: inherit; cursor: pointer; }
     background: #000;
 }
 .profile__name { margin: 14px 0 0; font-size: 18px; color: var(--accent); }
-.profile__role { margin: 3px 0 0; font-size: 11px; color: var(--text-soft); }
 .profile__status {
     position: relative;
     margin: 12px 0 14px;
@@ -456,7 +455,7 @@ a.contact__value:hover { color: var(--accent); }
 
 
 /*   Screens bis 1000px */
-/* Alles einspaltig untereinander angeordnet */
+/* Alles einspaltig untereinander */
 @media (max-width: 1000px) {
     .header__title { font-size: 28px; }
     .btn-theme { top: 28px; }
