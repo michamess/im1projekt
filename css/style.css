@@ -196,7 +196,7 @@ button { font-family: inherit; cursor: pointer; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) 395px;
     gap: 17px;
-    align-items: start;
+    align-items: stretch;
     min-height: 674px;          /* gleich hoch wie „Über mich“ und „Kontakt“ -> Footer gleich weit unten */
 }
 
